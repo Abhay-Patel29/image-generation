@@ -1,0 +1,22 @@
+from diffusers import StableDiffusionPipeline
+import torch
+
+print(torch.cuda.is_available())  # should be False for you
+print(torch.version.cuda)         # None
+print(torch.__version__)          # 2.7.1+cpu
+
+# Load pretrained Stable Diffusion
+model_id = "CompVis/stable-diffusion-v1-4"
+
+# Use float32 for CPU
+pipe = StableDiffusionPipeline.from_pretrained(model_id, torch_dtype=torch.float32)
+
+pipe = pipe.to("cpu")  # Force CPU mode
+
+# Prompt
+prompt = "A cyberpunk neon-lit street with rain reflections"
+
+image = pipe(prompt).images[0]
+
+image.save("cyberpunk.png")
+image.show()
